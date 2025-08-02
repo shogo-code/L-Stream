@@ -1,0 +1,167 @@
+/* 全体のレイアウト調整 */
+body {
+    font-family: Arial, sans-serif;
+    margin: 50px 0 0 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #000000;
+}
+
+.main-content {
+    display: flex;
+    width: 1800px; /* 任意の幅 */
+}
+
+.video-player {
+    flex: 4; /* 動画プレイヤーの幅を設定 */
+    padding: 0px;
+    margin-top: 30px;
+
+    /* 動画コンテナの高さを固定 */
+    height: 800px; /* 必要に応じて調整 */
+    background-color: #000; /* 動画以外の余白が目立たないよう背景を黒に */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+video {
+    width: auto; /* 自動調整 */
+    height: 100%; /* コンテナの高さに合わせる */
+    max-width: 100%; /* コンテナの幅を超えない */
+    object-fit: contain; /* アスペクト比を維持してコンテナ内に収める */
+}
+
+
+.related-videos-container {
+    flex: 1; /* サイドバーの幅を設定 */
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* 各動画の間隔 */
+    max-width: 400px;
+    margin-top: 30px;
+
+    /* スクロール設定 */
+    max-height: 600px; /* 高さを固定 */
+    overflow-y: auto; /* 縦スクロールを追加 */
+    background-color: #fff; /* 背景色を追加 */
+    border: 1px solid #ddd; /* 枠線 */
+    border-radius: 8px; /* 角丸 */
+    padding: 10px; /* 内側の余白 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 影を追加 */
+}
+
+.related-video {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: black;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.related-video:hover {
+    background-color: #f9f; /* ホバー時の背景色 */
+}
+
+.thumbnail {
+    width: 150px; /* サムネイルの幅 */
+    height: auto; /* 高さは自動調整 */
+    margin-right: 10px;
+    border-radius: 4px; /* サムネイルの角丸 */
+}
+
+.video-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-title {
+    font-weight: bold;
+}
+
+.video-channel {
+    color: #555;
+}
+/*ここから音量スライダー*/
+.volume-control {
+    position: relative;
+    display: inline-block;
+    padding-top: 850px; /* 適宜調整 */
+    left: 3;
+}
+
+/* スライダー自体のスタイル */
+input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 300px; /* 幅を大きくする */
+    height: 15px; /* 高さを大きくする */
+    background: #ddd;
+    border-radius: 10px;
+    outline: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* スライダーのつまみのスタイル */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px; /* つまみの幅を大きく */
+    height: 25px; /* つまみの高さを大きく */
+    background: #333;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    background: #333;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+/* ツールチップのスタイル */
+.tooltip {
+    position: absolute;
+    top: -40px; /* スライダーの上に表示するための位置調整 */
+    left: 0;
+    padding: 10px; /* ツールチップのサイズを大きく */
+    background-color: #333;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 16px; /* フォントサイズを大きく */
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+/* Webkit系ブラウザ用 */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px; /* 見た目のサイズ */
+    height: 25px;
+    background: #333;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 20px solid transparent; /* 判定範囲を拡大 */
+    margin-top: -7px; /* 調整値：thumbを上に7px移動して中央寄せ */
+}
+
+/* Firefox用 */
+input[type="range"]::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    background: #333;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 10px solid transparent;
+    margin-top: -7px; /* 同様に調整 */
+}
+
